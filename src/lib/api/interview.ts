@@ -1,5 +1,3 @@
-import axios from 'axios';
-
 export interface AnalysisRequest {
   fileUrl: string;
   title: string;
@@ -26,8 +24,6 @@ export interface AnalysisResponse {
   recruiterFeedback: RecruiterFeedback;
   createdAt: string;
 }
-
-const API_URL = '/api/analyze';
 
 export async function uploadAndAnalyzeInterview(file: File, title: string, description?: string): Promise<AnalysisResponse> {
   // First, we need to upload the file

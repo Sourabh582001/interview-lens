@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import MediaUploadForm from '@/components/upload/MediaUploadForm';
 import MediaPlayer from '@/components/media-player/MediaPlayer';
 import InterviewFeedback from '@/components/feedback/InterviewFeedback';

@@ -2,17 +2,18 @@
 
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import MediaPlayer from '@/components/media-player/MediaPlayer';
 import InterviewFeedback from '@/components/feedback/InterviewFeedback';
 import { ArrowLeft, Plus, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { useUploadedInterviews } from '@/lib/providers';
+import { AnalysisResponse } from '@/lib/api/interview';
 
 export default function DashboardPage() {
   const { interviews, removeInterview } = useUploadedInterviews();
-  const [selectedInterview, setSelectedInterview] = useState<any>(null);
+  const [selectedInterview, setSelectedInterview] = useState<AnalysisResponse | null>(null);
   const [activeTab, setActiveTab] = useState('recording');
 
   // Set the first interview as selected when interviews change
@@ -41,7 +42,7 @@ export default function DashboardPage() {
     });
   };
 
-  const formatDuration = (duration?: string) => {
+  const formatDuration = () => {
     // For now, we'll use a placeholder duration since we don't have actual duration
     return '45:00';
   };
@@ -151,11 +152,6 @@ export default function DashboardPage() {
                   ))}
                 </div>
               </CardContent>
-              <CardFooter>
-                <Button variant="outline" className="w-full" asChild>
-                  <Link href="/upload">Upload New Interview</Link>
-                </Button>
-              </CardFooter>
             </Card>
           </div>
 
