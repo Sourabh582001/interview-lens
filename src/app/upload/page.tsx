@@ -80,7 +80,7 @@ export default function UploadPage() {
                 <Card>
                   <CardHeader>
                     <CardTitle>{mediaTitle}</CardTitle>
-                    <div className="flex gap-2 mt-2">
+                    <div className="flex flex-col sm:flex-row gap-2 mt-2">
                       <Button className='cursor-pointer' onClick={handleReset} variant="outline" size="sm">
                         Upload Another Interview
                       </Button>
